@@ -456,6 +456,40 @@ hundred dollars per volume is noise against the cost of re-checking bad data.
 Prompt caching cuts this further: the schema/instruction system prompt is
 identical across every card, so it caches at ~0.1× on read.
 
+## 15. Full encoding, 2026-12-01 — and why the old results were retired
+
+The first format (`blocks` of plain lines plus a five-field `entry`) encoded one
+`<author>` and one `<title>` per card and nothing else: 735 built cards held 0
+`persName`, 0 `date`, 0 `placeName`; the imprint, place, publisher and date
+went into `<publisher>` as one string ("Nov. 20, 1861 - July 9, 1862" was a
+publisher). Names in notes, provenance and tracings were plain text.
+
+Decisions behind the replacement (`schema.py`, `encode.py`):
+
+- **Segments, not a parallel parse.** The model cuts the card's own text into
+  typed segments; their texts join back to the card exactly. A separate
+  "interpretation" object would be a second reading that can disagree with the
+  first, and the earlier `entry` did. The description layer is now derived
+  from the segments in code.
+- **Two levels, no recursion.** Structured outputs reject recursive schemas.
+  Two levels cover every case seen: a name inside a title, a date inside an
+  imprint, an uncertain digit inside a date.
+- **`attrs` as key-value pairs.** Strict mode requires every property; a fixed
+  attribute object would make every plain-text segment pay for a dozen empty
+  strings.
+- **`{?}` / `{illegible}`, not `[?]`.** The cataloguers' own brackets and
+  question marks ("[1932?]", "[by the Dunedin press]") are on the cards; the
+  old markers collided with them.
+- **TEI validity.** Checked against tei_all, the old output and the hand-made
+  demo were both invalid: `@status` on `div`, `@expan` on `abbr`,
+  `<availability>` without a publication statement, `@sortKey` on `div`.
+  Card state is now `@ana="#status-…"` (a taxonomy in `classDecl`); the
+  renderer and editor read both forms so older exports still load.
+- **Size.** The encoded output is about 3x the characters of the old (mean
+  3,015 vs 1,016 on the six fixture cards). Output was ~$0.015/card on
+  Opus 5 at low effort, mostly thinking; the extra ~650 visible tokens add
+  roughly $0.008/card at batch rates. Measure on one page before a volume.
+
 ## 8. Anti-hallucination
 
 A VLM will confidently "correct" a damaged word. On a bibliographic catalog that

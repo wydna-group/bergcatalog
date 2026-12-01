@@ -25,6 +25,11 @@ STATIC = Path(__file__).parent / "static"
 
 _WS = re.compile(r"\s+")
 
+# Tagged content shown as itself on the card face, classed so it can be styled.
+SPANS = ("persName", "orgName", "placeName", "measure", "term", "title", "bibl",
+         "seg", "num", "roleName", "pubPlace", "publisher", "citedRange",
+         "edition", "stamp", "author")
+
 
 def _tag(el: etree._Element) -> str:
     return etree.QName(el).localname
@@ -44,7 +49,11 @@ def _esc(s: str | None) -> str:
 
 def render_inline(el: etree._Element) -> str:
     tag = _tag(el)
-    inner = _esc(el.text) + "".join(render_inline(c) + _esc(c.tail) for c in el)
+    # Whitespace after <lb/> is the TEI file's layout (one XML line per card
+    # line), not content: the <lb/> itself renders the break.
+    inner = _esc(el.text) + "".join(
+        render_inline(c) + _esc((c.tail or "").lstrip() if _tag(c) == "lb" else c.tail)
+        for c in el)
 
     if tag == "lb":
         # Classed so the card can reflow or reproduce the original lineation
@@ -70,6 +79,8 @@ def render_inline(el: etree._Element) -> str:
         return f'<span class="unclear" data-cert="{cert}" title="{tip}">{inner}</span>'
     if tag == "hi":
         return f'<span class="hi hi-{_esc(el.get("rend",""))}">{inner}</span>'
+    if tag == "abbr" and el.getparent() is not None and _tag(el.getparent()) == "choice":
+        return inner
     if tag == "abbr":
         expan = el.get("expan")
         if expan:
@@ -79,11 +90,29 @@ def render_inline(el: etree._Element) -> str:
         kind = _esc(el.get("type", ""))
         target = _esc(el.get("target", "#"))
         return f'<a class="ref ref-{kind}" href="{target}">{inner}</a>'
-    if tag in ("persName", "placeName", "measure", "term"):
+    if tag == "choice":
+        # the card shows the abbreviation; our expansion is a tooltip only
+        ab = el.find("t:abbr", NS)
+        ex = el.findtext("t:expan", "", NS)
+        shown = render_inline(ab) if ab is not None else inner
+        return f'<abbr title="{_esc(ex)}">{shown}</abbr>' if ex else shown
+    if tag == "expan":
+        return ""
+    if tag == "del":
+        return f'<span class="del">{inner}</span>'
+    if tag == "add":
+        cls = "add add-hand" if el.get("hand") else f'add add-{_esc(el.get("rend", ""))}'
+        return f'<span class="{cls}">{inner}</span>'
+    if tag in SPANS:
         return f'<span class="{tag}">{inner}</span>'
     if tag == "date":
         norm = el.get("when") or el.get("from") or ""
         return f'<time class="date" datetime="{_esc(norm)}">{inner}</time>'
+    if tag == "head":
+        return f'<span class="list-head">{inner}</span> '
+    if tag == "item":
+        n = el.get("n")
+        return f'<span class="list-item">{_esc(n) + ". " if n else ""}{inner}</span> '
     if tag == "space":
         return '<span class="space">' + "&#160;" * int(el.get("quantity", "1")) + "</span>"
     return inner
@@ -106,17 +135,32 @@ def render_face(card: etree._Element) -> str:
                        f"{render_inline(b)}</div>")
         elif t == "ab":
             cls = f'ab ab-{_esc(b.get("type",""))}'
+            if sub := b.get("subtype"):
+                cls += f" ab-{_esc(sub)}"
             if rend := b.get("rend"):
                 cls += f" {_esc(rend)}"
-            blocks.append(f'<div class="{cls}">{render_inline(b)}</div>')
+            if "run-in" in (b.get("rend") or "").split() and blocks:
+                blocks[-1] = (blocks[-1][:-len("</div>")]
+                              + f' <span class="{cls}">{render_inline(b)}</span></div>')
+            else:
+                blocks.append(f'<div class="{cls}">{render_inline(b)}</div>')
     return tracing + "".join(blocks)
+
+
+def card_status(card: etree._Element) -> str:
+    """'unverified' | 'verified' | 'blank', from @ana (#status-...), or the
+    older @status that files built before the TEI fix carry."""
+    for tok in (card.get("ana") or "").split():
+        if tok.startswith("#status-"):
+            return tok[len("#status-"):]
+    return card.get("status", "unverified")
 
 
 def render_card(card: etree._Element, zones: dict[str, str], img_root: str,
                 revert_label: str = "machine reading") -> str:
     card_id = card.get(XML_ID, "")
-    status = card.get("status", "unverified")
-    is_blank = status == "blank"
+    status = card_status(card)
+    is_blank = status in ("blank", "unread")
 
     url = zones.get(card.get("facs", "").lstrip("#"), "")
     img = (f'<img class="card-facs" src="{_esc(img_root + url)}" '
@@ -233,12 +277,19 @@ def render_description(desc: etree._Element) -> str:
                 parts = [render_inline(x) for x in imp
                          if _tag(x) in ("pubPlace", "publisher", "date")]
                 rows.append(("Imprint", " &#183; ".join(parts)))
-            add("Extent", m.find("t:extent", NS))
+            extents = m.findall("t:extent", NS)
+            if extents:
+                rows.append(("Extent", " ".join(render_inline(e) for e in extents)))
+        for s in bs.findall("t:series", NS):
+            add("Series", s)
         for note in bs.findall("t:note", NS):
             label = note.get("type", "note")
             label = {"editionSize": "Edition size", "copies": "Copies"}.get(
-                label, label.title())
+                label, label.replace("_", " ").capitalize())
             rows.append((label, render_inline(note)))
+        for rel in bs.findall("t:relatedItem", NS):
+            rows.append((rel.get("type", "related").replace("_", " ").capitalize(),
+                         render_inline(rel)))
     elif ms is not None:
         ident = ms.find("t:msIdentifier", NS)
         if ident is not None:
@@ -246,8 +297,9 @@ def render_description(desc: etree._Element) -> str:
                          " &#183; ".join(render_inline(x) for x in ident)))
         contents = ms.find("t:msContents", NS)
         if contents is not None:
-            items = "".join(f"<li>{render_inline(it)}</li>"
-                            for it in contents.findall("t:msItem", NS))
+            items = "".join(
+                "<li>" + " &#183; ".join(render_inline(part) for part in it) + "</li>"
+                for it in contents.findall("t:msItem", NS))
             rows.append(("Contents", f'<ul class="ms-items">{items}</ul>'))
         add("Physical", ms.find("t:physDesc", NS))
 
@@ -305,12 +357,14 @@ def render_document(tei_path: Path, img_root: str = "") -> str:
 
     cards_html = "\n".join(
         render_card(c, zones, img_root, revert_label) for c in cards)
+    # "Long-<lb/>man": no reflow space after an end-of-line hyphen
+    cards_html = cards_html.replace('-<br class="lb"/> ', '-<br class="lb"/>')
     full_tei = etree.tostring(tree, pretty_print=True, encoding="unicode")
 
     css = (STATIC / "cards.css").read_text(encoding="utf-8")
     js = (STATIC / "editor.js").read_text(encoding="utf-8")
     search_js = (STATIC / "search.js").read_text(encoding="utf-8")
-    n_real = sum(1 for c in cards if c.get("status") != "blank")
+    n_real = sum(1 for c in cards if card_status(c) != "blank")
 
     return f"""<!doctype html>
 <html lang="en">

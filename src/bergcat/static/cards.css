@@ -148,6 +148,32 @@ abbr.code { border-bottom: none; font-weight: 700; }
 .ref-added-entry { border-bottom: none; }
 .persName, .placeName, .date, .measure, .term { color: inherit; }
 
+/* The encoding (names, titles, dates...) is invisible on the face: the card
+   should look like the card. Tags show only as an outline on hover, so a
+   corrector can see what the machine tagged without the face turning into a
+   highlighter test. */
+.card .persName:hover, .card .orgName:hover, .card .placeName:hover,
+.card .title:hover, .card .date:hover, .card .bibl:hover, .card .measure:hover {
+  outline: 1px dashed var(--accent); outline-offset: 1px;
+}
+
+/* Regions: a first-line indent in typewriter character widths (the encoder
+   records later lines' indents as <space/>), and a run-in block that
+   continues the previous region's line. */
+.indent-1 { text-indent: 1ch; } .indent-2 { text-indent: 2ch; }
+.indent-3 { text-indent: 3ch; } .indent-4 { text-indent: 4ch; }
+.indent-5 { text-indent: 5ch; } .indent-6 { text-indent: 6ch; }
+.indent-8 { text-indent: 8ch; } .indent-10 { text-indent: 10ch; }
+.ab-filingHeading { margin-bottom: 1.1rem; }
+.hi-superscript { vertical-align: super; font-size: .75em; }
+.hi-underline-double { text-decoration: underline double; }
+.hi-red { color: var(--flag); }
+.del { text-decoration: line-through; }
+.add-hand { font-style: italic; color: var(--accent); }
+.add-overtyped { text-decoration: underline wavy var(--muted); }
+.stamp { border: 1px solid var(--muted); padding: 0 .3em; }
+.list-item, .list-head { margin-right: .6em; }
+
 /* --- facsimile pane --------------------------------------------------- */
 .facs-pane { position: relative; }
 .card-facs {

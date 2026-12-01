@@ -2,12 +2,13 @@
 
 Design notes worth knowing before running this at scale:
 
-* **Verbatim first.** The model is told to transcribe what is physically on the
-  card and *not* to correct it. A catalog's value is in exact names, dates and
+* **Verbatim and encoded at once.** The model returns the card as typed
+  segments whose texts join back to the card exactly (see `schema.py`), and is
+  told not to correct anything. A catalog's value is in exact names, dates and
   copy counts; a plausible-looking correction is worse than a visible error
   because nothing downstream can detect it.
-* **Uncertainty is expressible.** `[?]` for an unreadable character,
-  `[illegible]` for a word. The schema never forces a guess.
+* **Uncertainty is expressible.** `{?}` for an unreadable character,
+  `{illegible}` for a word (braces: the cards' own brackets are text). The schema never forces a guess.
 * **Structured output** (`output_config.format`) guarantees the JSON parses, so
   there is no regex salvage step over 72,000 responses.
 * **The system prompt is cached.** It is identical for every card, so it bills
@@ -38,184 +39,9 @@ from . import config
 MEDIA_TYPE = "image/png"
 
 # --- output contract -------------------------------------------------------
-# Hand-written rather than derived from the pydantic model: strict mode needs
-# `additionalProperties: false` and every key in `required`, and optional values
-# are expressed as empty string / empty list rather than null, which keeps the
-# schema inside the supported subset (no nullable unions to negotiate).
-
-CARD_SCHEMA = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": [
-        "is_blank", "confidence", "tracings", "blocks", "holdings_codes",
-        "card_number", "see_reference", "with_references", "copies",
-        "entry", "notes",
-    ],
-    "properties": {
-        "is_blank": {
-            "type": "boolean",
-            "description": "True only if the crop shows no card at all.",
-        },
-        "confidence": {
-            "type": "string",
-            "enum": ["high", "medium", "low", "unreadable"],
-            "description": "How legible the card was overall.",
-        },
-        "tracings": {
-            "type": "array",
-            "description": "Added-entry marks in the top-right corner.",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["prefix", "heading"],
-                "properties": {
-                    "prefix": {
-                        "type": "string",
-                        "description": "Mark before the heading (m.b., B, + + +). Empty if none.",
-                    },
-                    "heading": {
-                        "type": "string",
-                        "description": "Parenthesised heading, e.g. '(Symons, J.)'.",
-                    },
-                },
-            },
-        },
-        "blocks": {
-            "type": "array",
-            "description": "The card's text in reading order, top to bottom.",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["role", "indent", "lines"],
-                "properties": {
-                    "role": {
-                        "type": "string",
-                        "enum": ["mainEntry", "body", "note", "holdings"],
-                    },
-                    "indent": {
-                        "type": "integer",
-                        "description": "Leading indent in character widths (0, 2, 4...).",
-                    },
-                    "lines": {
-                        "type": "array",
-                        "description": "One entry per physical line. Preserve lineation.",
-                        "items": {
-                            "type": "object",
-                            "additionalProperties": False,
-                            "required": ["text", "underline"],
-                            "properties": {
-                                "text": {
-                                    "type": "string",
-                                    "description": "Verbatim text of this line.",
-                                },
-                                "underline": {
-                                    "type": "boolean",
-                                    "description": "True if any of the line is underlined.",
-                                },
-                            },
-                        },
-                    },
-                },
-            },
-        },
-        "holdings_codes": {
-            "type": "array",
-            "description": "Single-letter location codes: H., B., Y.",
-            "items": {"type": "string"},
-        },
-        "card_number": {
-            "type": "integer",
-            "description": "N from '(card N)'. 0 if the card is not a continuation.",
-        },
-        "see_reference": {
-            "type": "string",
-            "description": "Target of a 'See:' cross-reference. Empty if none.",
-        },
-        "with_references": {
-            "type": "array",
-            "description": "Targets of 'With:' / 'In case with:' links.",
-            "items": {"type": "string"},
-        },
-        "copies": {
-            "type": "array",
-            "description": "Enumerated copies with their individual descriptions.",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["number", "description"],
-                "properties": {
-                    "number": {"type": "integer"},
-                    "description": {"type": "string"},
-                },
-            },
-        },
-        "entry": {
-            "type": "object",
-            "additionalProperties": False,
-            "required": ["main_entry", "title", "imprint", "collation", "edition"],
-            "description": "Parsed interpretation. Empty strings where absent.",
-            "properties": {
-                "main_entry": {"type": "string"},
-                "title": {"type": "string"},
-                "imprint": {"type": "string"},
-                "collation": {"type": "string"},
-                "edition": {"type": "string"},
-            },
-        },
-        "notes": {
-            "type": "array",
-            "description": "Transcription difficulties: damage, obscured text, ambiguity.",
-            "items": {"type": "string"},
-        },
-    },
-}
-
-SYSTEM_PROMPT = """\
-You transcribe catalog cards from the Berg Collection of English and American \
-Literature at the New York Public Library. Each image is one typewritten card \
-photographed in a 1-bit scan; ink has bled and letter counters are often filled \
-in, so characters can be genuinely ambiguous.
-
-Crops are cut with a margin, so a sliver of a NEIGHBOURING card may appear along \
-an edge — usually a narrow vertical strip of truncated words at the left or \
-right, or a line or two above or below the card's ruled border. Transcribe only \
-the card occupying the centre of the image. Ignore fragments outside its border.
-
-Transcribe VERBATIM. This is the single most important instruction.
-
-- Reproduce exactly what is on the card, including apparent typos, unusual \
-spacing, and archaic or inconsistent punctuation.
-- Do NOT correct spelling, expand abbreviations, normalise dates, or tidy \
-punctuation, even when you are confident you know the intended word. A silent \
-correction is undetectable downstream and corrupts the catalogue.
-- Preserve original lineation: one entry in `lines` per physical line.
-
-Where the card is unreadable, say so rather than guessing:
-
-- A single illegible character: `[?]`
-- An illegible word or longer run: `[illegible]`
-- Set `confidence` to reflect the whole card, and add anything ambiguous to \
-`notes` (e.g. "date could be 1938 or 1958").
-
-Structure:
-
-- `tracings` are the marks in the TOP-RIGHT corner (`m.b. (Marsh)`, `+ + + \
-(Shaw)`, `B (Byron)`). Split the leading mark from the parenthesised heading.
-- `blocks` holds the card's text in reading order: the flush-left `mainEntry` \
-heading, then indented `body`, then any `note` blocks separated by blank lines, \
-then `holdings`.
-- Underlining is meaningful — it usually marks a `With:` link. Set `underline` \
-on any line that carries it.
-- `holdings_codes` are the lone capitals near the foot (`H.`, `B.`, `Y.`).
-- If the card shows `(card 2)` or similar, set `card_number`; otherwise 0.
-- Enumerated copies ("Two copies: 1. Presentation copy... 2. H.") go in \
-`copies`, one object per numbered item.
-
-`entry` is your interpretation and may be left empty where the card does not \
-supply a field. `blocks` is the authoritative record; when the two would \
-disagree, keep `blocks` faithful to the card.
-
-If the crop contains no card, set `is_blank` true and leave the rest empty."""
+# The schema and the instructions live in `schema.py`, beside the checker that
+# reads the results, so the three cannot drift apart.
+from .schema import CARD_SCHEMA, SYSTEM_PROMPT  # noqa: E402
 
 
 @dataclass
@@ -451,8 +277,10 @@ def main() -> int:
     ap.add_argument("--effort", default="low",
                     choices=["low", "medium", "high", "xhigh", "max"],
                     help="thinking depth; billed as output tokens (default: low)")
-    ap.add_argument("--max-tokens", type=int, default=4000,
-                    help="caps thinking AND response together (default: 4000)")
+    ap.add_argument("--max-tokens", type=int, default=16000,
+                    help="caps thinking AND response together (default: 16000). "
+                         "The segment encoding is several times longer than the "
+                         "old line transcription; a capped card is lost, not shortened.")
     ap.add_argument("--dry-run", action="store_true",
                     help="measure input tokens and price the run; no spend")
     ap.add_argument("--submit", action="store_true", help="submit the batch")

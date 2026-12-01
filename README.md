@@ -45,6 +45,70 @@ Each card is a `<div type="card">` holding two parallel views: a
 a `<listBibl type="description">` (bibliographic interpretation). The renderer
 uses the first for the card face and the second for the structured panel.
 
+### What gets encoded (since 2026-12-01)
+
+The model returns each card as **regions** (filing heading, tracing, call
+number, card number, main entry, body, notes by kind, copies, holdings,
+cross-reference, annotation, stamp) holding **segments**: the card's own text
+cut wherever something begins or ends. Joining a region's segments gives back
+the region exactly as typed, line breaks and indents included, so the encoding
+*is* the transcription. Contract, instructions and checker: `src/bergcat/schema.py`.
+
+| On the card | In the TEI transcription |
+| --- | --- |
+| every personal, corporate and place name, anywhere | `<persName>` / `<orgName>` / `<placeName>` with `@ref` to one authority entry and `@role` (author, recipient, former owner, printer…) |
+| every date | `<date>` with ISO `@when`, `@from`/`@to`, `@notBefore`/`@notAfter` |
+| every title | `<title @level>` (m, a, j, s, u), with names inside it tagged |
+| imprint | `<bibl type="imprint">` → `<pubPlace>`, `<publisher>`, `<date>` |
+| collation, size, edition, edition size, series | `<measure type="extent / dimensions / editionSize">` with `@quantity @unit`; `<seg type="edition / series">` |
+| A. L. S., T. L., Holograph… | `<term type="docType"><choice><abbr/><expan/></choice></term>` |
+| See / See also / With / Bound with / Inserted in / Laid in | `<ref type="…">` pointing at the heading's authority entry, with its names, titles and dates tagged inside |
+| "See: Carter and Pollard. An enquiry… p.179-180" | `<bibl type="reference">` with `<citedRange>` |
+| numbered copies, holdings codes | `<num type="copy">`, `<abbr type="holdingsCode">` |
+| tracings, card numbers, call numbers | `<fw type="tracing / cardNumber / callNumber" @place>` |
+| underline, strikethrough, superscript, handwriting | `<hi>`, `<del>`, `<add hand="#hand-ms">` |
+| uncertain / unreadable | `<unclear cert resp="#vlm" reason>` / `<gap>` |
+| lineation and indents | `<lb/>`, `<space unit="chars">` |
+
+The description (`<biblStruct>` for printed items, `<msDesc>` for letters and
+manuscripts) is **assembled from those same tagged segments**, never read a
+second time, so the two views cannot disagree. All names go into one
+`<standOff>` authority list, each entry recording every spelling met and every
+card that names it.
+
+The output validates against **tei_all** (`schema/tei_all.rng`), and is laid
+out to be read: one XML line per line of the card, each region and each part
+of the description in its own indented block. The newline after an `<lb/>`
+is layout only; the `<lb/>` records the break and `<space/>` the card's own
+indent.
+
+Two tests guard this:
+
+- `python tests/test_encode.py` — six real cards, hand-encoded, end to end:
+  the API contract, tei_all, a lossless read-back of every card's text, and
+  no tagged item dropped.
+- `python tests/test_combinations.py` — every region, segment type, style and
+  part-in-segment nesting the format permits, in both kinds of description
+  (103 synthetic cards): all must be valid tei_all. What the model may legally
+  return cannot break the file.
+
+### The whole catalogue in one file
+
+```powershell
+python -m bergcat.tei v1 v2 v3 v4 v5 v6 `
+    --vlm data/out/vlm/<batch-a>.json --vlm data/out/vlm/<batch-b>.json `
+    --missing unread -o data/out/berg-catalog.xml --validate
+python -m bergcat.validate data/out/berg-catalog.xml --expect v1 v2 v3 v4 v5 v6 --complete
+```
+
+`--missing unread` puts any card without a transcription in as "not yet
+transcribed" (`ana="#status-unread"`) rather than reading it with Tesseract,
+so the file is complete and valid at every stage and fills in as batches
+arrive. `bergcat.validate` checks tei_all, duplicate ids and dangling
+pointers, that every segmented card of the named sources is present, that no
+machine-read card is empty, and counts what is tagged; `--complete` also fails
+while any card is unread or OCR-only.
+
 See **[demo/berg_demo.xml](demo/berg_demo.xml)** for the worked design target and
 **[demo/index.html](demo/index.html)** for what it renders to.
 
@@ -92,12 +156,19 @@ src/bergcat/
   pages.py            [2] page extraction + deskew               [todo]
   segment.py          [3] grid fitting + card cropping           [todo]
   qa.py               [4] contact sheet generation               [todo]
-  schema.py           VLM output contract, maps onto TEI         [done]
+  schema.py           card format: API schema, prompt, checker  [done]
+  encode.py           card format -> TEI (transcription, description,
+                      authority list)                            [done]
   transcribe.py       [5] Batch API transcription                [todo]
   crosscheck.py       [6] OCR cross-validation                   [todo]
   link.py             [7] continuation + xref resolution         [todo]
   tei.py              [8] TEI P5 serialization                   [todo]
   render.py           [9] TEI → HTML                             [done]
+tests/
+  make_fixture.py     six real cards hand-encoded in the card format
+  test_encode.py      contract + tei_all + lossless + nothing-dropped
+schema/
+  tei_all.rng         TEI P5 schema the output is validated against
   static/cards.css    card styling (light + dark)                [done]
 demo/
   berg_demo.xml       hand-encoded TEI design target, 4 cards

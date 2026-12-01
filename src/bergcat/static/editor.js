@@ -36,11 +36,29 @@
     });
   }
 
+  /* Mirrors render.py card_status: @ana="#status-x", else the older @status. */
+  function cardStatus(el) {
+    var m = /#status-(\w+)/.exec(el.getAttribute("ana") || "");
+    return m ? m[1] : (el.getAttribute("status") || "unverified");
+  }
+
+  /* Mirrors render.py SPANS. */
+  var SPANS = ["persName", "orgName", "placeName", "measure", "term", "title", "bibl",
+               "seg", "num", "roleName", "pubPlace", "publisher", "citedRange",
+               "edition", "stamp", "author"];
+
   function inline(node) {
     var out = "";
     for (var i = 0; i < node.childNodes.length; i++) {
       var n = node.childNodes[i];
-      if (n.nodeType === 3) { out += esc(n.nodeValue.replace(/\s+/g, " ")); continue; }
+      if (n.nodeType === 3) {
+        // Mirrors render.py: whitespace after <lb/> is file layout, not content.
+        var tv = n.nodeValue;
+        var prev = n.previousSibling;
+        if (prev && prev.nodeType === 1 && prev.localName === "lb") tv = tv.replace(/^\s+/, "");
+        out += esc(tv.replace(/\s+/g, " "));
+        continue;
+      }
       if (n.nodeType !== 1) continue;
       var name = n.localName, kids = inline(n);
       // Must match render.py exactly, trailing space included: with the <br>
@@ -57,6 +75,17 @@
                '" title="uncertain &#183; confidence: ' + esc(cert) +
                " &#183; read by: " + esc(resp) + '">' + kids + "</span>";
       }
+      else if (name === "choice") {
+        var ab = n.getElementsByTagNameNS(TEI, "abbr")[0];
+        var xp = n.getElementsByTagNameNS(TEI, "expan")[0];
+        var shown = ab ? inline(ab) : kids;
+        out += xp ? '<abbr title="' + esc(xp.textContent) + '">' + shown + "</abbr>" : shown;
+      }
+      else if (name === "expan") { /* tooltip only */ }
+      else if (name === "del") out += '<span class="del">' + kids + "</span>";
+      else if (name === "add")
+        out += '<span class="add ' + (n.getAttribute("hand") ? "add-hand" : "add-" +
+               esc(n.getAttribute("rend") || "")) + '">' + kids + "</span>";
       else if (name === "abbr") {
         var ex = n.getAttribute("expan");
         out += ex ? '<abbr title="' + esc(ex) + '">' + kids + "</abbr>"
@@ -67,7 +96,7 @@
       else if (name === "ref")
         out += '<a class="ref ref-' + esc(n.getAttribute("type") || "") +
                '" href="' + esc(n.getAttribute("target") || "#") + '">' + kids + "</a>";
-      else if (name === "persName" || name === "placeName" || name === "measure" || name === "term")
+      else if (SPANS.indexOf(name) >= 0)
         out += '<span class="' + name + '">' + kids + "</span>";
       else if (name === "date")
         out += '<time class="date">' + kids + "</time>";
@@ -78,6 +107,11 @@
       else out += kids;
     }
     return out;
+  }
+
+  // Mirrors render.py: no reflow space after an end-of-line hyphen.
+  function joinHyphens(html) {
+    return html.split('-<br class="lb"/> ').join('-<br class="lb"/>');
   }
 
   function renderFace(cardEl) {
@@ -93,12 +127,18 @@
         html = '<div class="tracing tracing-top-right">' + inline(b) + "</div>" + html;
       } else if (name === "ab") {
         var cls = "ab ab-" + (b.getAttribute("type") || "");
+        if (b.getAttribute("subtype")) cls += " ab-" + b.getAttribute("subtype");
         var rend = b.getAttribute("rend");
         if (rend) cls += " " + rend;
-        html += '<div class="' + cls + '">' + inline(b) + "</div>";
+        // Mirrors render.py: a run-in region continues the previous block's line.
+        if (rend && rend.split(" ").indexOf("run-in") >= 0 && /<\/div>$/.test(html)) {
+          html = html.slice(0, -6) + ' <span class="' + cls + '">' + inline(b) + "</span></div>";
+        } else {
+          html += '<div class="' + cls + '">' + inline(b) + "</div>";
+        }
       }
     }
-    return html;
+    return joinHyphens(html);
   }
 
   // --- correction bookkeeping ---------------------------------------------
@@ -107,7 +147,8 @@
      responsibility and unwrap the <unclear> hedges the OCR pass added — they
      recorded the machine's doubt, and it is no longer the machine's reading. */
   function markHuman(cardEl) {
-    cardEl.setAttribute("status", "verified");
+    cardEl.setAttribute("ana", "#status-verified");
+    cardEl.removeAttribute("status");
     var trans = cardEl.getElementsByTagNameNS(TEI, "div")[0];
     if (trans) trans.setAttribute("resp", "#human");
 
@@ -214,7 +255,7 @@
       var el = parseCard(orig);
       rec.querySelector(".card").innerHTML =
         renderFace(el) + '<div class="rod-hole" aria-hidden="true"></div>';
-      applyStatus(rec, el.getAttribute("status") || "unverified");
+      applyStatus(rec, cardStatus(el));
     } catch (e) { /* original is generator output; assume valid */ }
     delete corrections[rec.id];
     save(corrections);

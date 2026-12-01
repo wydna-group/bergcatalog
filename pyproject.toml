@@ -20,6 +20,10 @@ dependencies = [
     "tqdm>=4.67",
 ]
 
+[project.optional-dependencies]
+# tests/test_encode.py: checks results against the API's JSON contract
+test = ["jsonschema>=4.20"]
+
 # Installing the package (`pip install -e .`) is what makes `python -m bergcat.*`
 # work from the venv without setting PYTHONPATH on every call.
 [tool.setuptools.packages.find]

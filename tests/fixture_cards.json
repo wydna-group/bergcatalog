@@ -1,0 +1,1968 @@
+{
+ "results": {
+  "test-p0001-r6c2": {
+   "is_blank": false,
+   "confidence": "high",
+   "card_function": "bibliographic",
+   "item_type": "printed_book",
+   "card_number": 0,
+   "continues": false,
+   "regions": [
+    {
+     "role": "tracing",
+     "subtype": "none",
+     "place": "top_right",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "BB\n(",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Byron",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Byron"
+        },
+        {
+         "k": "role",
+         "v": "subject"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ")",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "main_entry",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Wise, Thomas James",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Wise, Thomas James"
+        },
+        {
+         "k": "role",
+         "v": "author"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "body",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 2,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "A bibliography of the writings of George\nGordon Noel, baron Byron",
+       "type": "title",
+       "style": [],
+       "attrs": [
+        {
+         "k": "level",
+         "v": "m"
+        }
+       ],
+       "parts": [
+        {
+         "text": "A bibliography of the writings of ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "George\nGordon Noel, baron Byron",
+         "type": "persName",
+         "style": [],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Byron, George Gordon Noel, baron"
+          },
+          {
+           "k": "role",
+           "v": "subject"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": ".  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "London: Printed for\nprivate circulation only [by the Dunedin press,\nEdinburgh]  1932-33.",
+       "type": "imprint",
+       "style": [],
+       "attrs": [],
+       "parts": [
+        {
+         "text": "London",
+         "type": "pubPlace",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": ": ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "Printed for\nprivate circulation only",
+         "type": "publisher",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": " [by the ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "Dunedin press",
+         "type": "orgName",
+         "style": [],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Dunedin Press"
+          },
+          {
+           "k": "role",
+           "v": "printer"
+          }
+         ]
+        },
+        {
+         "text": ",\n",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "Edinburgh",
+         "type": "placeName",
+         "style": [],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Edinburgh"
+          }
+         ]
+        },
+        {
+         "text": "]  ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "1932-33",
+         "type": "date",
+         "style": [],
+         "attrs": [
+          {
+           "k": "from",
+           "v": "1932"
+          },
+          {
+           "k": "to",
+           "v": "1933"
+          }
+         ]
+        },
+        {
+         "text": ".",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      },
+      {
+       "text": "  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "2 v.",
+       "type": "extent",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "2"
+        },
+        {
+         "k": "unit",
+         "v": "v."
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "26cm.",
+       "type": "dimensions",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "26"
+        },
+        {
+         "k": "unit",
+         "v": "cm"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "1st ed.",
+       "type": "edition",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "note",
+     "subtype": "edition",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "180 copies printed.",
+       "type": "editionSize",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "180"
+        }
+       ],
+       "parts": [
+        {
+         "text": "1",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "8",
+         "type": "num",
+         "style": [],
+         "attrs": [
+          {
+           "k": "cert",
+           "v": "medium"
+          },
+          {
+           "k": "reason",
+           "v": "ink bleed; could be 5"
+          }
+         ]
+        },
+        {
+         "text": "0 copies printed.",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "role": "copies",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Two copies:\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "1.",
+       "type": "copyNumber",
+       "style": [],
+       "attrs": [
+        {
+         "k": "n",
+         "v": "1"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "  Presentation copy, inscribed, from the author\nto ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "W. T. H. Howe",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Howe, W. T. H."
+        },
+        {
+         "k": "role",
+         "v": "recipient"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "2.",
+       "type": "copyNumber",
+       "style": [],
+       "attrs": [
+        {
+         "k": "n",
+         "v": "2"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "H.",
+       "type": "holdingsCode",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    }
+   ],
+   "notes": []
+  },
+  "test-p0001-r0c2": {
+   "is_blank": false,
+   "confidence": "high",
+   "card_function": "bibliographic",
+   "item_type": "letter",
+   "card_number": 0,
+   "continues": false,
+   "regions": [
+    {
+     "role": "tracing",
+     "subtype": "none",
+     "place": "top_right",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "m.b.\n(",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Symons, J.",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Symons, J."
+        },
+        {
+         "k": "role",
+         "v": "recipient"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ")",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "main_entry",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Winters, Yvor",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Winters, Yvor"
+        },
+        {
+         "k": "role",
+         "v": "author"
+        }
+       ],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "body",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 3,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "T. L. S.",
+       "type": "docType",
+       "style": [],
+       "attrs": [
+        {
+         "k": "expan",
+         "v": "Typed letter signed"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": " to ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Julian Symons",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Symons, Julian"
+        },
+        {
+         "k": "role",
+         "v": "recipient"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Box 155, Los Altos, Calif.",
+       "type": "placeName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Los Altos, Calif."
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ",\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Nov. 15, 1938",
+       "type": "date",
+       "style": [],
+       "attrs": [
+        {
+         "k": "when",
+         "v": "1938-11-15"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "1 p.",
+       "type": "extent",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "1"
+        },
+        {
+         "k": "unit",
+         "v": "p."
+        }
+       ],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "note",
+     "subtype": "accompanying_material",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "With ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "T. L.",
+       "type": "docType",
+       "style": [],
+       "attrs": [
+        {
+         "k": "expan",
+         "v": "Typed letter"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": " (carbon) reply dated ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Dec. 21, 1938",
+       "type": "date",
+       "style": [],
+       "attrs": [
+        {
+         "k": "when",
+         "v": "1938-12-21"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "1 p.",
+       "type": "extent",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "1"
+        },
+        {
+         "k": "unit",
+         "v": "p."
+        }
+       ],
+       "parts": []
+      }
+     ]
+    }
+   ],
+   "notes": []
+  },
+  "test-p0005-r2c2": {
+   "is_blank": false,
+   "confidence": "high",
+   "card_function": "bibliographic",
+   "item_type": "pamphlet",
+   "card_number": 0,
+   "continues": false,
+   "regions": [
+    {
+     "role": "filing_heading",
+     "subtype": "none",
+     "place": "top_left",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "WISE, T. J.",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Wise, T. J."
+        },
+        {
+         "k": "role",
+         "v": "subject"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": " - Forgeries",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "main_entry",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Browning, Robert",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Browning, Robert"
+        },
+        {
+         "k": "role",
+         "v": "author"
+        }
+       ],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "body",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 3,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "The statue and the bust",
+       "type": "title",
+       "style": [],
+       "attrs": [
+        {
+         "k": "level",
+         "v": "m"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "London: E. Moxon,\n1855.",
+       "type": "imprint",
+       "style": [],
+       "attrs": [],
+       "parts": [
+        {
+         "text": "London",
+         "type": "pubPlace",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": ": ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "E. Moxon",
+         "type": "publisher",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": ",\n",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "1855",
+         "type": "date",
+         "style": [],
+         "attrs": [
+          {
+           "k": "when",
+           "v": "1855"
+          }
+         ]
+        },
+        {
+         "text": ".",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      },
+      {
+       "text": "  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "17½cm.",
+       "type": "dimensions",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "17.5"
+        },
+        {
+         "k": "unit",
+         "v": "cm"
+        }
+       ],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "note",
+     "subtype": "bibliographic_reference",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "See: ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Carter and Pollard.  An enquiry.  London,\n1934, p.179-180.",
+       "type": "citation",
+       "style": [],
+       "attrs": [],
+       "parts": [
+        {
+         "text": "Carter",
+         "type": "persName",
+         "style": [],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Carter"
+          },
+          {
+           "k": "role",
+           "v": "author"
+          }
+         ]
+        },
+        {
+         "text": " and ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "Pollard",
+         "type": "persName",
+         "style": [],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Pollard"
+          },
+          {
+           "k": "role",
+           "v": "author"
+          }
+         ]
+        },
+        {
+         "text": ".  ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "An enquiry",
+         "type": "title",
+         "style": [],
+         "attrs": [
+          {
+           "k": "level",
+           "v": "m"
+          }
+         ]
+        },
+        {
+         "text": ".  ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "London",
+         "type": "pubPlace",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": ",\n",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "1934",
+         "type": "date",
+         "style": [],
+         "attrs": [
+          {
+           "k": "when",
+           "v": "1934"
+          },
+          {
+           "k": "cert",
+           "v": "medium"
+          },
+          {
+           "k": "reason",
+           "v": "last digit blotted"
+          }
+         ]
+        },
+        {
+         "text": ", ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "p.179-180",
+         "type": "citedRange",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": ".",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "role": "copies",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Two copies:\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "1.",
+       "type": "copyNumber",
+       "style": [],
+       "attrs": [
+        {
+         "k": "n",
+         "v": "1"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": " ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Y.",
+       "type": "holdingsCode",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "2.",
+       "type": "copyNumber",
+       "style": [],
+       "attrs": [
+        {
+         "k": "n",
+         "v": "2"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": " ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "B.",
+       "type": "holdingsCode",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Inserted at end of his: Christmas-eve\nand Easter-day.  London, 1850.  Copy 1.",
+       "type": "ref",
+       "style": [
+        "underline"
+       ],
+       "attrs": [
+        {
+         "k": "role",
+         "v": "inserted_in"
+        },
+        {
+         "k": "target",
+         "v": "Browning, Robert. Christmas-eve and Easter-day. London, 1850. Copy 1"
+        }
+       ],
+       "parts": [
+        {
+         "text": "Inserted at end of his: ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "Christmas-eve\nand Easter-day",
+         "type": "title",
+         "style": [],
+         "attrs": [
+          {
+           "k": "level",
+           "v": "m"
+          }
+         ]
+        },
+        {
+         "text": ".  ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "London",
+         "type": "placeName",
+         "style": [],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "London"
+          }
+         ]
+        },
+        {
+         "text": ", ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "1850",
+         "type": "date",
+         "style": [],
+         "attrs": [
+          {
+           "k": "when",
+           "v": "1850"
+          }
+         ]
+        },
+        {
+         "text": ".  Copy ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "1",
+         "type": "num",
+         "style": [],
+         "attrs": [
+          {
+           "k": "quantity",
+           "v": "1"
+          }
+         ]
+        },
+        {
+         "text": ".",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "notes": []
+  },
+  "v3-p0545-r2c0": {
+   "is_blank": false,
+   "confidence": "high",
+   "card_function": "bibliographic",
+   "item_type": "printed_book",
+   "card_number": 0,
+   "continues": false,
+   "regions": [
+    {
+     "role": "main_entry",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Pope, Alexander",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Pope, Alexander"
+        },
+        {
+         "k": "role",
+         "v": "subject"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "body",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": true,
+     "segments": [
+      {
+       "text": "[",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Curll, Edmund",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Curll, Edmund"
+        },
+        {
+         "k": "role",
+         "v": "attributed_author"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "]   ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "The\nPopiad",
+       "type": "title",
+       "style": [],
+       "attrs": [
+        {
+         "k": "level",
+         "v": "m"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".   ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "London, 1728.",
+       "type": "imprint",
+       "style": [],
+       "attrs": [],
+       "parts": [
+        {
+         "text": "London",
+         "type": "pubPlace",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": ", ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "1728",
+         "type": "date",
+         "style": [],
+         "attrs": [
+          {
+           "k": "when",
+           "v": "1728"
+          }
+         ]
+        },
+        {
+         "text": ".",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      },
+      {
+       "text": "   ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "16cm.",
+       "type": "dimensions",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "16"
+        },
+        {
+         "k": "unit",
+         "v": "cm"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "   ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "1st ed.",
+       "type": "edition",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "note",
+     "subtype": "with",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "With: Swift, Jonathan,  Cadenus and Vanessa.\nLondon: For T. Warner, 1726.",
+       "type": "ref",
+       "style": [],
+       "attrs": [
+        {
+         "k": "role",
+         "v": "with"
+        },
+        {
+         "k": "target",
+         "v": "Swift, Jonathan. Cadenus and Vanessa. London, 1726"
+        }
+       ],
+       "parts": [
+        {
+         "text": "With: ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "Swift, Jonathan",
+         "type": "persName",
+         "style": [
+          "underline"
+         ],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Swift, Jonathan"
+          },
+          {
+           "k": "role",
+           "v": "author"
+          }
+         ]
+        },
+        {
+         "text": ",  ",
+         "type": "text",
+         "style": [
+          "underline"
+         ],
+         "attrs": []
+        },
+        {
+         "text": "Cadenus and Vanessa",
+         "type": "title",
+         "style": [
+          "underline"
+         ],
+         "attrs": [
+          {
+           "k": "level",
+           "v": "m"
+          }
+         ]
+        },
+        {
+         "text": ".\n",
+         "type": "text",
+         "style": [
+          "underline"
+         ],
+         "attrs": []
+        },
+        {
+         "text": "London",
+         "type": "placeName",
+         "style": [
+          "underline"
+         ],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "London"
+          }
+         ]
+        },
+        {
+         "text": ": For ",
+         "type": "text",
+         "style": [
+          "underline"
+         ],
+         "attrs": []
+        },
+        {
+         "text": "T. Warner",
+         "type": "persName",
+         "style": [
+          "underline"
+         ],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Warner, T."
+          },
+          {
+           "k": "role",
+           "v": "publisher"
+          }
+         ]
+        },
+        {
+         "text": ", ",
+         "type": "text",
+         "style": [
+          "underline"
+         ],
+         "attrs": []
+        },
+        {
+         "text": "1726",
+         "type": "date",
+         "style": [
+          "underline"
+         ],
+         "attrs": [
+          {
+           "k": "when",
+           "v": "1726"
+          },
+          {
+           "k": "cert",
+           "v": "medium"
+          },
+          {
+           "k": "reason",
+           "v": "6 or 8"
+          }
+         ]
+        },
+        {
+         "text": ".",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "A line from the next card (\"POPE, ALEXANDER\") shows below the border; not encoded."
+   ]
+  },
+  "v3-p0540-r1c0": {
+   "is_blank": false,
+   "confidence": "high",
+   "card_function": "bibliographic",
+   "item_type": "letters",
+   "card_number": 0,
+   "continues": false,
+   "regions": [
+    {
+     "role": "tracing",
+     "subtype": "none",
+     "place": "top_right",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "m.b.",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "main_entry",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Poole, Reginald Stuart",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Poole, Reginald Stuart"
+        },
+        {
+         "k": "role",
+         "v": "author"
+        }
+       ],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "body",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 2,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "6",
+       "type": "num",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "6"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": " ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "A. L. S.",
+       "type": "docType",
+       "style": [],
+       "attrs": [
+        {
+         "k": "expan",
+         "v": "Autograph letters signed"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": " to ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Macmillan and co.",
+       "type": "orgName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Macmillan and Co."
+        },
+        {
+         "k": "role",
+         "v": "recipient"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "Nov. 20, 1861 - July 9, 1862",
+       "type": "date",
+       "style": [],
+       "attrs": [
+        {
+         "k": "from",
+         "v": "1861-11-20"
+        },
+        {
+         "k": "to",
+         "v": "1862-07-09"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".  ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "16 p.",
+       "type": "extent",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "16"
+        },
+        {
+         "k": "unit",
+         "v": "p."
+        }
+       ],
+       "parts": [
+        {
+         "text": "1",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "6",
+         "type": "text",
+         "style": [],
+         "attrs": [
+          {
+           "k": "cert",
+           "v": "medium"
+          },
+          {
+           "k": "reason",
+           "v": "could be 5"
+          }
+         ]
+        },
+        {
+         "text": " p.",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "notes": []
+  },
+  "v3-p0704-r2c1": {
+   "is_blank": false,
+   "confidence": "high",
+   "card_function": "bibliographic",
+   "item_type": "printed_book",
+   "card_number": 0,
+   "continues": false,
+   "regions": [
+    {
+     "role": "main_entry",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Scott, Sir Walter",
+       "type": "persName",
+       "style": [],
+       "attrs": [
+        {
+         "k": "key",
+         "v": "Scott, Walter, Sir"
+        },
+        {
+         "k": "role",
+         "v": "author"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "body",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 3,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "The history of Scotland",
+       "type": "title",
+       "style": [],
+       "attrs": [
+        {
+         "k": "level",
+         "v": "m"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": ".   ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "London: For Long-\nman, Rees, Orme, Brown, & Green; and J. Taylor,\n1830.",
+       "type": "imprint",
+       "style": [],
+       "attrs": [],
+       "parts": [
+        {
+         "text": "London",
+         "type": "pubPlace",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": ": For ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "Long-\nman, Rees, Orme, Brown, & Green",
+         "type": "orgName",
+         "style": [],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Longman, Rees, Orme, Brown, & Green"
+          },
+          {
+           "k": "role",
+           "v": "publisher"
+          }
+         ]
+        },
+        {
+         "text": "; and ",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "J. Taylor",
+         "type": "persName",
+         "style": [],
+         "attrs": [
+          {
+           "k": "key",
+           "v": "Taylor, J."
+          },
+          {
+           "k": "role",
+           "v": "publisher"
+          }
+         ]
+        },
+        {
+         "text": ",\n",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "1830",
+         "type": "date",
+         "style": [],
+         "attrs": [
+          {
+           "k": "when",
+           "v": "1830"
+          }
+         ]
+        },
+        {
+         "text": ".",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      },
+      {
+       "text": "   ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "2 v.",
+       "type": "extent",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "2"
+        },
+        {
+         "k": "unit",
+         "v": "v."
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "   ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "18cm.",
+       "type": "dimensions",
+       "style": [],
+       "attrs": [
+        {
+         "k": "quantity",
+         "v": "18"
+        },
+        {
+         "k": "unit",
+         "v": "cm"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "   ",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "(The Cabinet cyclopaedia.)",
+       "type": "series",
+       "style": [],
+       "attrs": [],
+       "parts": [
+        {
+         "text": "(",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        },
+        {
+         "text": "The Cabinet cyclopaedia",
+         "type": "title",
+         "style": [],
+         "attrs": [
+          {
+           "k": "level",
+           "v": "s"
+          }
+         ]
+        },
+        {
+         "text": ".)",
+         "type": "text",
+         "style": [],
+         "attrs": []
+        }
+       ]
+      },
+      {
+       "text": "\n",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "1st ed.",
+       "type": "edition",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": ", issue with imprint date \"",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      },
+      {
+       "text": "1830",
+       "type": "date",
+       "style": [],
+       "attrs": [
+        {
+         "k": "when",
+         "v": "1830"
+        }
+       ],
+       "parts": []
+      },
+      {
+       "text": "\" on en-\ngraved title-page.",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "note",
+     "subtype": "physical",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "With errata slips in each volume; errata on p.6,\n23 and 60 of v.1. corrected.",
+       "type": "text",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    },
+    {
+     "role": "holdings",
+     "subtype": "none",
+     "place": "inline",
+     "indent": 0,
+     "same_line": false,
+     "segments": [
+      {
+       "text": "Y.",
+       "type": "holdingsCode",
+       "style": [],
+       "attrs": [],
+       "parts": []
+      }
+     ]
+    }
+   ],
+   "notes": []
+  }
+ }
+}
